@@ -1,15 +1,5 @@
-;;(require 'package)
-;;(package-activate 'use-package)
-;; (add-to-list 'package-archives '("gnu"   . "https://elpa.gnu.org/packages/"))
-;; (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/"))
-;; (package-initialize)
-;; (unless (package-installed-p 'use-package)
-;;   (package-refresh-contents)
-;;   (package-install 'use-package))
-;; (eval-and-compile
-;;   (setq use-package-always-ensure t
-;;         use-package-expand-minimally t))
-;; (require 'use-package)
+;;; .emacs  -*- lexical-binding: t; -*-
+
 (add-to-list 'custom-theme-load-path "/media/pnotes/emacs")
 (add-to-list 'custom-theme-load-path "/media/Windows/Users/pm/dev/reps/emacsd")
 (add-to-list 'load-path "/media/Windows/Users/pm/dev/reps/emacs-doentry")
@@ -32,8 +22,8 @@
  '(package-selected-packages
    '(anzu avy diminish evil expand-region flycheck gdscript-mode
           ido-completing-read+ ido-grid-mode imenu-list magit
-          markdown-mode move-text multiple-cursors noflet rainbow-mode
-          smex undo-tree ws-butler yasnippet))
+          move-text multiple-cursors noflet rainbow-mode smex
+          undo-tree ws-butler yasnippet))
  '(safe-local-variable-values '((projectile-project-name . "notes"))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
