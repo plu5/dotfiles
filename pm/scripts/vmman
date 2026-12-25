@@ -37,6 +37,10 @@
 # guest. If you need to run executables from there, make sure chmod +x
 # is set on the host, including for supporting DLLs.
 #
+# macos:
+# Uses smb for the shared folder. In Finder menu Go → Connect to Server
+# and enter smb://10.0.2.4/qemu.
+#
 # Base ISOs used for installation (others may be fine):
 # - win98: win98qi_v0.9.6_stock.iso
 # - win10: en-us_windows_10_iot_enterprise_ltsc_2021_x64_dvd_257ad90f.iso
@@ -135,6 +139,12 @@ if [ -n "$cd" ]; then
     )
 fi
 
+MACOS_NETDEV="user,id=net0"
+
+if [ -n "$sf" ]; then
+    MACOS_NETDEV+=",smb=$sf"
+fi
+
 qemu_cmd_macos=(
     qemu-system-x86_64
     -enable-kvm
@@ -148,7 +158,7 @@ qemu_cmd_macos=(
     -drive if=pflash,format=raw,file="$OVMF_VARS"
     -vga qxl
     -usb -device usb-ehci,id=ehci -device usb-kbd,bus=ehci.0 -device usb-tablet,bus=ehci.0
-    -netdev user,id=net0
+    -netdev "$MACOS_NETDEV"
     -device vmxnet3,netdev=net0,id=net0,mac=52:54:00:c9:18:27
     -monitor telnet:127.0.0.1:5801,server,nowait
     -device ich9-ahci,id=sata
