@@ -57,3 +57,39 @@ mp.observe_property('playlist-count', 'native', function (_, count)
         return
     end
 end)
+
+
+
+-- Skip start and end of videos matching regex
+local skip_title = "Le chinois en voyage.*"
+local skip_start = 20
+local skip_end = 11
+local skipped_start = false
+local skipped_end = false
+local function matches_title()
+    local title = mp.get_property("media-title", "")
+    return title:match(skip_title) ~= nil
+end
+local function on_file_loaded()
+    skipped_start = false
+    skipped_end = false
+    local position = mp.get_property_number("time-pos")
+    if matches_title() and position <= skip_start then
+        msg.info("skip start")
+        mp.commandv("seek", skip_start, "absolute+exact")
+        skipped_start = true
+    end
+end
+local function check_end()
+    if not matches_title() then return end
+    local duration = mp.get_property_number("duration")
+    local position = mp.get_property_number("time-pos")
+    if not duration or not position then return end
+    if position >= duration - skip_end and not skipped_end then
+        msg.info("skip end")
+        skipped_end = true
+        mp.commandv("seek", duration, "absolute+exact")
+    end
+end
+mp.register_event("file-loaded", on_file_loaded)
+mp.add_periodic_timer(1, check_end)
